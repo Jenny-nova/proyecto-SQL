@@ -60,7 +60,7 @@ SELECT
     p.nombre, 
     p.apellido, 
     p.asignatura,
-    AVG(ca.calificacion) AS promedio_otorgado
+    COALESCE(AVG(ca.calificacion), 0) AS promedio_otorgado
 FROM Profesores p
 LEFT JOIN Cursos cu 
 ON p.id_profesor = cu.id_profesor
